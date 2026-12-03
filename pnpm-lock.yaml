@@ -236,6 +236,9 @@ importers:
       '@types/jest':
         specifier: ^29.5.1
         version: 29.5.14
+      '@types/lodash':
+        specifier: 4.17.28
+        version: 4.17.28
       '@types/react':
         specifier: ~17.0.53
         version: 17.0.93
@@ -1228,8 +1231,8 @@ packages:
   '@types/jest@29.5.14':
     resolution: {integrity: sha512-ZN+4sdnLUbo8EVvVc2ao0GFW6oVrQRPn4K2lglySj7APvSrgzxHiNNK99us4WDMi57xxA2yggblIAMNhXOotLQ==}
 
-  '@types/lodash@4.17.27':
-    resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
+  '@types/lodash@4.17.28':
+    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
   '@types/mdast@3.0.15':
     resolution: {integrity: sha512-LnwD+mUEfxWMa1QpDraczIn6k0Ee3SMicuYSSzS6ZYl2gKS09EClnJYGd8Du6rfc5r/GZEk5o1mRb8TaTj03sQ==}
@@ -3598,7 +3601,7 @@ snapshots:
       '@emotion/css': 11.13.5(supports-color@8.1.1)
       '@emotion/react': 11.14.0(@types/react@17.0.93)(react@17.0.2)(supports-color@8.1.1)
       '@types/chroma-js': 2.4.5
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       '@types/numeral': 0.0.28
       '@types/react': 17.0.93
       '@types/react-beautiful-dnd': 13.1.8
@@ -4304,7 +4307,7 @@ snapshots:
       expect: 29.7.0
       pretty-format: 29.7.0
 
-  '@types/lodash@4.17.27': {}
+  '@types/lodash@4.17.28': {}
 
   '@types/mdast@3.0.15':
     dependencies:
