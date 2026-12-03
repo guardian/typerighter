@@ -38,7 +38,7 @@ export const readJsonSeqStream = async (
 	const streamIterator = ({
 		done,
 		value,
-	}: ReadableStreamDefaultReadResult<Uint8Array>): Promise<void> => {
+	}: ReadableStreamReadResult<Uint8Array>): Promise<void> => {
 		if (done) {
 			if (buffer.length) {
 				// Flush anything that remains in the buffer
