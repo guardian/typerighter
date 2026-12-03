@@ -5,6 +5,7 @@ packages:
 allowBuilds:
   esbuild: false
   '@swc/core': false
+  '@parcel/watcher': false
 minimumReleaseAge: 2880 # 2 day minimum package version age
 minimumReleaseAgeExclude:
   - '@guardian/*'
