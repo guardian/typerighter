@@ -9,3 +9,5 @@ allowBuilds:
 minimumReleaseAge: 2880 # 2 day minimum package version age
 minimumReleaseAgeExclude:
   - '@guardian/*'
+overrides:
+  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
