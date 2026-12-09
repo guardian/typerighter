@@ -8,7 +8,7 @@ import play.api.mvc._
 import utils.{DbException, FormHelpers, NotFoundException, PermissionsHandler, RuleManagerConfig}
 
 import scala.util.{Failure, Success}
-import db.{RuleTagDraft, RuleTagLive, Tags}
+import db.Tags
 import db.Tags.format
 
 class TagsController(
@@ -40,14 +40,16 @@ class TagsController(
     }
   }
 
-  def delete(id: Int) = APIAuthAction {
-    Tags.find(id) match {
-      case None => NotFound("Tag not found matching ID")
-      case Some(tag) =>
-        RuleTagDraft.destroyForTag(tag.id.get)
-        RuleTagLive.destroyForTag(tag.id.get)
-        Tags.destroy(tag)
-        Ok(s"Tag with id ${tag.id.get} deleted.")
+  def delete(id: Int) = APIAuthAction { implicit request =>
+    hasPermission(request.user, PermissionDefinition("manage_rules", "typerighter")) match {
+      case false => Unauthorized("You don't have permission to delete tags")
+      case true =>
+        Tags.find(id) match {
+          case None => NotFound("Tag not found matching ID")
+          case Some(tag) =>
+            Tags.destroyWithAssociations(tag)
+            Ok(s"Tag with id ${tag.id.get} deleted.")
+        }
     }
   }
 
