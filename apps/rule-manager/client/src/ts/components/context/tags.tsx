@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react';
+import React, { createContext, ReactNode, useEffect, useState } from 'react';
 import { errorToString } from '../../utils/error';
 import {
 	ErrorIResponse,
@@ -38,7 +38,7 @@ export const TagsContext = createContext<{
 	error: undefined,
 });
 
-export const TagsProvider: React.FC = ({ children }) => {
+export const TagsProvider = ({ children }: { children: ReactNode }) => {
 	const [tags, setTags] = useState<Record<number, Tag>>(defaultTags);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isLoadingCreatedTag, setIsLoadingCreatedTag] = useState(false);
