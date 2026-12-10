@@ -1,4 +1,4 @@
-import React, { createContext } from 'react';
+import React, { createContext, ReactNode } from 'react';
 
 export type Permission = {
 	permission: string;
@@ -23,7 +23,7 @@ const getPageData = (): PageData => {
 
 export const PageContext = createContext<PageData>({ permissions: [] });
 
-export const PageDataProvider: React.FC = ({ children }) => {
+export const PageDataProvider = ({ children }: { children: ReactNode }) => {
 	const pageData = getPageData();
 	return (
 		<PageContext.Provider value={pageData}> {children}</PageContext.Provider>

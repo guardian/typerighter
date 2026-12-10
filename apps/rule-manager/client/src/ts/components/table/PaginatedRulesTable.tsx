@@ -249,7 +249,7 @@ export const PaginatedRulesTable = ({
 					/>
 				),
 				headerCellProps: { className: 'eui-textCenter' },
-				rowCellRender: ({ rowIndex }) => {
+				rowCellRender: ({ rowIndex }: { rowIndex: number }) => {
 					const rule = getRuleAtRowIndex(rowIndex);
 					if (!rule) {
 						return <EuiSkeletonText />;
@@ -278,7 +278,7 @@ export const PaginatedRulesTable = ({
 				id: 'tags',
 				width: 90,
 				headerCellRender: () => <>Tags</>,
-				rowCellRender: ({ rowIndex }) => {
+				rowCellRender: ({ rowIndex }: { rowIndex: number }) => {
 					if (isLoading) return <EuiSkeletonText />;
 
 					const value = getRuleAtRowIndex(rowIndex).tags;
@@ -312,7 +312,7 @@ export const PaginatedRulesTable = ({
 				id: 'actions',
 				width: 55,
 				headerCellRender: () => <></>,
-				rowCellRender: ({ rowIndex }) =>
+				rowCellRender: ({ rowIndex }: { rowIndex: number }) =>
 					isLoading ? (
 						<EuiSkeletonText />
 					) : (

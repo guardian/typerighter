@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useState } from 'react';
+import React, { createContext, ReactNode, useCallback, useState } from 'react';
 
 export type FeatureSwitch = {
 	name: string;
@@ -58,7 +58,11 @@ export const FeatureSwitchesContext = createContext<{
  *
  * const { featureSwitches, toggleFeatureSwitch, getFeatureSwitchValue } = useContext(FeatureSwitchesContext);
  */
-export const FeatureSwitchesProvider: React.FC = ({ children }) => {
+export const FeatureSwitchesProvider = ({
+	children,
+}: {
+	children: ReactNode;
+}) => {
 	const [featureSwitches, setFeatureSwitches] = useState(
 		initialFeatureSwitchValues,
 	);
