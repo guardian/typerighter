@@ -69,6 +69,19 @@ class TagsSpec
     shouldBeNone.isDefined should be(false)
   }
 
+  it should "destroy a tag together with its draft and live rule associations" in {
+    implicit session =>
+      val tag = Tags.find(1).get
+      RuleTagDraft.findRulesByTag(1) should not be empty
+      RuleTagLive.findRulesByTag(1) should not be empty
+
+      Tags.destroyWithAssociations(tag) shouldBe 1
+
+      Tags.find(1) shouldBe None
+      RuleTagDraft.findRulesByTag(1) shouldBe empty
+      RuleTagLive.findRulesByTag(1) shouldBe empty
+  }
+
   it should "perform batch insert" in { implicit session =>
     val batchInserted = Tags.batchInsert(List(Tag(None, "Hello")))
     batchInserted.size should be > (0)

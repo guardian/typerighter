@@ -168,6 +168,25 @@ object Tags extends SQLSyntaxSupport[Tag] {
     }.update().apply()
   }
 
+  /** Delete a tag and its draft and live rule associations atomically. When called with a session
+    * that has no active transaction (e.g. `DB.autoCommit`), the deletes run in a new local
+    * transaction on the default pool, using a separate connection. When called with a session that
+    * is already in a transaction, they run within it.
+    */
+  def destroyWithAssociations(entity: Tag)(implicit session: DBSession = autoSession): Int = {
+    def destroyAllRows(s: DBSession): Int = {
+      val tagId = entity.id.get
+      RuleTagDraft.destroyForTag(tagId)(s)
+      RuleTagLive.destroyForTag(tagId)(s)
+      destroy(entity)(s)
+    }
+
+    session match {
+      case txSession if txSession.tx.isDefined => destroyAllRows(txSession)
+      case noTxSession                         => DB.localTx(destroyAllRows(_))
+    }
+  }
+
   def destroyAll()(implicit session: DBSession = autoSession): Int = {
     withSQL {
       delete.from(Tags)
