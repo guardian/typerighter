@@ -13,7 +13,7 @@
     "synth": "cdk synth --path-metadata false --version-reporting false"
   },
   "devDependencies": {
-    "@guardian/cdk": "62.3.2",
+    "@guardian/cdk": "62.6.1",
     "@vitest/pretty-format": "5.1.0",
     "aws-cdk": "2.1100.3",
     "aws-cdk-lib": "2.234.1",
