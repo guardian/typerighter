@@ -41,15 +41,15 @@ class TagsController(
   }
 
   def delete(id: Int) = APIAuthAction { implicit request =>
-    hasPermission(request.user, PermissionDefinition("manage_rules", "typerighter")) match {
-      case false => Unauthorized("You don't have permission to delete tags")
-      case true =>
-        Tags.find(id) match {
-          case None => NotFound("Tag not found matching ID")
-          case Some(tag) =>
-            Tags.destroyWithAssociations(tag)
-            Ok(s"Tag with id ${tag.id.get} deleted.")
-        }
+    if (hasPermission(request.user, PermissionDefinition("manage_rules", "typerighter"))) {
+      Tags.find(id) match {
+        case None => NotFound("Tag not found matching ID")
+        case Some(tag) =>
+          Tags.destroyWithAssociations(tag)
+          Ok(s"Tag with id ${tag.id.get} deleted.")
+      }
+    } else {
+      Unauthorized("You don't have permission to delete tags")
     }
   }
 
